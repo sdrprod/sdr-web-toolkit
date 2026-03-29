@@ -1,0 +1,36 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "{{service_type}}",
+  "name": "{{service_name}}",
+  "description": "{{service_description}}",
+  "url": "{{service_page_url}}",
+  "provider": {
+    "@type": "LocalBusiness",
+    "@id": "{{site_url}}/#business"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "{{city}}"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "{{service_name}}",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "{{sub_service_1}}"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "{{sub_service_2}}"
+        }
+      }
+    ]
+  }
+}

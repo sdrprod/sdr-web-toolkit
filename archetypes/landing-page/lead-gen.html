@@ -1,0 +1,61 @@
+<!--
+  Archetype: Landing Page — Lead Generation
+  Description: Single-page conversion-focused layout with hero, benefits, social proof, FAQ, and CTA.
+  Components used: hero-cta-01, service-cards-01, testimonial-carousel, faq-accordion, cta-banner-01, footer-01
+  Usage: Replace all {{placeholders}} with project-specific content. Remove sections that don't apply.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{page_title}} | {{business_name}}</title>
+  <meta name="description" content="{{meta_description}}" />
+  <meta property="og:title" content="{{page_title}} | {{business_name}}" />
+  <meta property="og:description" content="{{meta_description}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{page_url}}" />
+  <meta property="og:image" content="{{og_image_url}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/dist/output.css" />
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "{{page_title}}",
+    "description": "{{meta_description}}",
+    "url": "{{page_url}}",
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{business_name}}"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <!-- Paste components/heroes/hero-cta-01.html or hero-split-01.html here -->
+
+  <!-- TRUST BAR -->
+  <!-- Paste components/trust/logo-bar.html here -->
+
+  <!-- BENEFITS / SERVICES -->
+  <!-- Paste components/services/service-cards-01.html here -->
+
+  <!-- TESTIMONIALS -->
+  <!-- Paste components/testimonials/testimonial-carousel.html here -->
+
+  <!-- FAQ -->
+  <!-- Paste components/utility/faq-accordion.html here -->
+
+  <!-- FINAL CTA -->
+  <!-- Paste components/cta/cta-banner-01.html here -->
+
+  <!-- FOOTER -->
+  <!-- Paste components/footers/footer-01.html here -->
+
+</body>
+</html>

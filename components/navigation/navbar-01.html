@@ -1,0 +1,101 @@
+<!--
+  Component: navbar-01
+  Description: Sticky navigation bar with logo, nav links, CTA button, and mobile hamburger menu.
+  Responsive: Yes (hamburger menu on mobile, horizontal nav on desktop)
+  JavaScript: Yes (mobile menu toggle)
+  Variants: Default (light background, dark text)
+  Usage: Place at the top of any page. Update logo, nav links, and CTA text.
+-->
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-secondary-200 transition-all duration-300" data-navbar>
+  <div class="sdr-container">
+    <nav class="flex items-center justify-between h-16 md:h-20" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600">
+        <!-- Replace with client logo image or text -->
+        <span class="text-primary-600 text-2xl font-extrabold">{{business_name}}</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/" class="text-sm font-medium text-secondary-600 hover:text-primary-600 transition-colors">Home</a>
+        <a href="/services" class="text-sm font-medium text-secondary-600 hover:text-primary-600 transition-colors">Services</a>
+        <a href="/about" class="text-sm font-medium text-secondary-600 hover:text-primary-600 transition-colors">About</a>
+        <a href="/blog" class="text-sm font-medium text-secondary-600 hover:text-primary-600 transition-colors">Blog</a>
+        <a href="/contact" class="text-sm font-medium text-secondary-600 hover:text-primary-600 transition-colors">Contact</a>
+      </div>
+
+      <!-- CTA Button (Desktop) -->
+      <div class="hidden md:block">
+        <a href="/contact" class="sdr-btn sdr-btn-primary">
+          {{cta_text}}
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="md:hidden p-2 rounded-md text-secondary-600 hover:text-secondary-900 hover:bg-secondary-100 transition-colors"
+        data-menu-toggle
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <!-- Hamburger icon -->
+        <svg class="w-6 h-6" data-menu-icon-open fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <!-- Close icon (hidden by default) -->
+        <svg class="w-6 h-6 hidden" data-menu-icon-close fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="hidden md:hidden border-t border-secondary-200 pb-4" data-mobile-menu>
+      <div class="flex flex-col gap-1 pt-4">
+        <a href="/" class="block px-4 py-2 text-base font-medium text-secondary-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors">Home</a>
+        <a href="/services" class="block px-4 py-2 text-base font-medium text-secondary-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors">Services</a>
+        <a href="/about" class="block px-4 py-2 text-base font-medium text-secondary-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors">About</a>
+        <a href="/blog" class="block px-4 py-2 text-base font-medium text-secondary-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors">Blog</a>
+        <a href="/contact" class="block px-4 py-2 text-base font-medium text-secondary-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors">Contact</a>
+      </div>
+      <div class="px-4 pt-4">
+        <a href="/contact" class="sdr-btn sdr-btn-primary w-full text-center">
+          {{cta_text}}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('[data-menu-toggle]');
+    const menu = document.querySelector('[data-mobile-menu]');
+    const iconOpen = document.querySelector('[data-menu-icon-open]');
+    const iconClose = document.querySelector('[data-menu-icon-close]');
+
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', !isOpen);
+      });
+    }
+
+    // Sticky navbar shadow on scroll
+    const navbar = document.querySelector('[data-navbar]');
+    if (navbar) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+          navbar.classList.add('shadow-md');
+        } else {
+          navbar.classList.remove('shadow-md');
+        }
+      });
+    }
+  });
+</script>

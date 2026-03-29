@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Apex Plumbing Engineering</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            apex: {
+              primary: '#022448',
+              primaryContainer: '#1e3a5f',
+              onPrimaryContainer: '#8aa4cf',
+              secondary: '#516070',
+              secondaryContainer: '#d5e4f8',
+              tertiaryFixed: '#ffdbca',
+              cta: '#ff8031',
+              surface: '#f7f9fb',
+              surfaceBright: '#f7f9fb',
+              surfaceLow: '#f2f4f6',
+              surfaceLowest: '#ffffff',
+              surfaceHigh: '#e6e8ea',
+              surfaceHighest: '#e0e3e5',
+              outlineVariant: '#c4c6cf',
+            }
+          },
+          backgroundImage: {
+            'hero-gradient': 'linear-gradient(135deg, #022448 0%, #1e3a5f 100%)',
+          },
+          boxShadow: {
+            'ambient': '0 32px 48px -4px rgba(25, 28, 30, 0.06)',
+            'cta-glow': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.3)',
+          },
+          letterSpacing: {
+            tightest: '-0.02em',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(255, 219, 202, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 219, 202, 0); }
+      100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(255, 219, 202, 0); }
+    }
+    .pulse-dot { animation: pulse-ring 2s infinite; }
+    
+    body {
+      background-color: theme('colors.apex.surface');
+      color: theme('colors.gray.900');
+      -webkit-font-smoothing: antialiased;
+    }
+    .button-primary {
+      background-color: theme('colors.apex.cta');
+      color: white;
+      border-radius: 0.375rem;
+      box-shadow: theme('boxShadow.cta-glow');
+      transition: all 0.2s ease-in-out;
+    }
+    .button-primary:hover { background-color: #f07020; }
+    
+    /* Input Ghost Border rules */
+    .input-ghost {
+      background-color: theme('colors.apex.surfaceHighest');
+      border: 1px solid rgba(196, 198, 207, 0.2);
+      color: theme('colors.apex.primary');
+      border-radius: 0.375rem;
+      transition: all 0.3s ease;
+    }
+    .input-ghost:focus {
+      outline: none;
+      background-color: theme('colors.apex.surfaceLowest');
+      border: 1px solid theme('colors.apex.primary');
+      box-shadow: 0 0 0 1px theme('colors.apex.primary');
+    }
+    .input-ghost::placeholder {
+      color: theme('colors.apex.secondary');
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-apex-surface/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <nav class="flex items-center justify-between h-20 md:h-24">
+        <a href="index.html" class="flex items-center gap-2 font-display text-2xl font-extrabold text-apex-primary tracking-tightest">
+          <svg class="w-8 h-8 text-apex-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          APEX<span class="text-apex-secondary font-medium">Plumbing</span>
+        </a>
+        <div class="hidden md:flex items-center gap-10">
+          <a href="index.html" class="text-base font-medium text-apex-secondary hover:text-apex-primary transition-colors">Home</a>
+          <a href="services.html" class="text-base font-medium text-apex-secondary hover:text-apex-primary transition-colors">Services</a>
+          <a href="contact.html" class="text-base font-medium text-apex-primary transition-colors">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-apex-tertiaryFixed pulse-dot"></div>
+            <span class="text-sm font-semibold text-apex-secondary">24/7 Emergency</span>
+          </div>
+          <a href="contact.html" class="flex items-center px-6 py-3 button-primary font-display font-bold text-sm uppercase tracking-wider">Book Now</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contact Section (Nested layering: Lowest card on Low BG) -->
+  <section class="py-24 bg-apex-surface flex-grow">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      
+      <div class="grid lg:grid-cols-2 gap-16">
+        
+        <!-- Left: Text & Info -->
+        <div>
+          <h1 class="font-display text-5xl font-extrabold text-apex-primary tracking-tightest mb-6">Initiate <br>Contact</h1>
+          <p class="text-lg text-apex-secondary leading-relaxed mb-12 max-w-md">Whether you are facing an active emergency or require architectural consultation for an upcoming project, our engineers are standing by.</p>
+          
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+               <div class="w-10 h-10 rounded-xl bg-apex-surfaceLowest shadow-ambient flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+               </div>
+               <div>
+                  <h3 class="font-display font-bold text-apex-primary text-lg">Emergency Dispatch</h3>
+                  <a href="tel:6305551234" class="text-apex-secondary hover:text-apex-cta transition-colors text-lg">(630) 555-1234</a>
+               </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+               <div class="w-10 h-10 rounded-xl bg-apex-surfaceLowest shadow-ambient flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+               </div>
+               <div>
+                  <h3 class="font-display font-bold text-apex-primary text-lg">Headquarters</h3>
+                  <p class="text-apex-secondary text-lg">123 Industrial Parkway<br>Wheaton, IL 60187</p>
+               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <!-- Layering: surfaceLowest card on surface background. Inside card, surfaceHigh or Hightest for inputs. -->
+        <div class="bg-apex-surfaceLowest p-10 lg:p-12 rounded-[2rem] shadow-ambient relative z-10">
+          <h2 class="font-display text-2xl font-bold text-apex-primary mb-8">Service Request</h2>
+          
+          <div id="formSuccess" class="hidden mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-lg text-sm font-medium">
+            Your service request has been submitted successfully! An Apex engineer will contact you shortly.
+          </div>
+          <div id="formError" class="hidden mb-6 p-4 bg-red-50 border border-red-200 text-red-800 rounded-lg text-sm font-medium"></div>
+
+          <form id="contactForm" action="#" method="POST" class="space-y-6">
+            <div class="grid grid-cols-2 gap-6">
+              <div class="col-span-2 sm:col-span-1">
+                <label for="first-name" class="block text-sm font-medium text-apex-primary mb-2">First Name <span class="text-red-500">*</span></label>
+                <input type="text" id="first-name" required class="w-full px-4 py-3 input-ghost text-base" placeholder="John">
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="last-name" class="block text-sm font-medium text-apex-primary mb-2">Last Name</label>
+                <input type="text" id="last-name" class="w-full px-4 py-3 input-ghost text-base" placeholder="Doe">
+              </div>
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-apex-primary mb-2">Email Address <span class="text-red-500">*</span></label>
+              <input type="email" id="email" required class="w-full px-4 py-3 input-ghost text-base" placeholder="engineering@example.com">
+            </div>
+            
+            <div>
+              <label for="phone" class="block text-sm font-medium text-apex-primary mb-2">Phone Number</label>
+              <input type="tel" id="phone" class="w-full px-4 py-3 input-ghost text-base" placeholder="(630) 555-0000">
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-apex-primary mb-2">Project Details / Issue Description <span class="text-red-500">*</span></label>
+              <textarea id="message" required rows="4" class="w-full px-4 py-3 input-ghost text-base resize-none" placeholder="Describe the structural issue or project requirement..."></textarea>
+            </div>
+            
+            <button type="submit" class="w-full py-4 button-primary font-display font-bold text-lg uppercase tracking-wider mt-4">
+              Submit Request
+            </button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-apex-surfaceHighest mt-auto py-16 text-center lg:text-left transition-colors">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-display text-xl font-extrabold text-apex-primary tracking-tightest mb-4 md:mb-0">
+        <svg class="w-6 h-6 text-apex-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        APEX
+      </a>
+      <p class="text-sm text-apex-secondary">&copy; 2026 Apex Plumbing. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const successMsg = document.getElementById('formSuccess');
+      const errorMsg = document.getElementById('formError');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          // Basic validation checking
+          const firstName = document.getElementById('first-name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const message = document.getElementById('message').value.trim();
+          
+          if (!firstName || !email || !message) {
+            errorMsg.textContent = 'Please fill out all required fields: First Name, Email, and Message.';
+            errorMsg.classList.remove('hidden');
+            successMsg.classList.add('hidden');
+            return;
+          }
+          
+          if (!email.includes('@')) {
+             errorMsg.textContent = 'Please enter a valid email address.';
+             errorMsg.classList.remove('hidden');
+             successMsg.classList.add('hidden');
+             return;
+          }
+
+          // Success path
+          errorMsg.classList.add('hidden');
+          successMsg.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

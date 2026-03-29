@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Plumbing & Drain | Wheaton's Expert Plumbers Since 2011</title>
+  <meta name="description" content="Apex Plumbing & Drain — Wheaton's most trusted plumbing engineers. 24/7 emergency service, full repiping, and precision water heater installation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary:    '#022448',
+              container:  '#1e3a5f',
+              secondary:  '#516070',
+              secondary2: '#d5e4f8',
+              cta:        '#ff8031',
+              surface:    '#f7f9fb',
+              low:        '#f2f4f6',
+              lowest:     '#ffffff',
+              high:       '#e6e8ea',
+              highest:    '#e0e3e5',
+              outline:    '#c4c6cf',
+              pulse:      '#ffdbca',
+            }
+          },
+          backgroundImage: {
+            'navy': 'linear-gradient(135deg, #022448 0%, #1e3a5f 100%)',
+          },
+          boxShadow: {
+            card: '0 4px 32px -4px rgba(2,36,72,0.10)',
+          },
+          letterSpacing: { editorial: '-0.025em' },
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(255,219,202,0.8); }
+      70%  { box-shadow: 0 0 0 12px rgba(255,219,202,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,219,202,0); }
+    }
+    .pulse { animation: pulse-ring 2s infinite cubic-bezier(0.4,0,0.6,1); }
+
+    body { background: theme('colors.brand.surface'); color: theme('colors.brand.primary'); -webkit-font-smoothing: antialiased; }
+
+    .btn-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.875rem 2rem;
+      background: theme('colors.brand.cta');
+      color: #fff;
+      font-family: theme('fontFamily.display');
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 0.375rem;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.25);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-cta:hover { background: #e06c20; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.875rem 2rem;
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+      font-family: theme('fontFamily.display');
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 0.375rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+    .section { padding-top: 6rem; padding-bottom: 6rem; }
+
+    .nav-link { font-size: 0.9375rem; font-weight: 500; color: theme('colors.brand.secondary'); transition: color 0.15s; }
+    .nav-link:hover, .nav-link.active { color: theme('colors.brand.primary'); }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+  <!-- ===== NAVIGATION ===== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-brand-surface/90 backdrop-blur-xl transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+      <nav class="flex items-center justify-between h-20" aria-label="Main navigation">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 group" aria-label="Apex Plumbing home">
+          <svg class="w-8 h-8 text-brand-cta shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+          </svg>
+          <span class="font-display text-xl font-extrabold text-brand-primary tracking-editorial">Apex<span class="text-brand-cta">.</span></span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-8" role="list">
+          <a href="index.html" class="nav-link active" role="listitem">Home</a>
+          <a href="services.html" class="nav-link" role="listitem">Services</a>
+          <a href="contact.html" class="nav-link" role="listitem">Contact</a>
+        </div>
+
+        <!-- Desktop right -->
+        <div class="hidden md:flex items-center gap-5">
+          <a href="tel:6305551234" class="flex items-center gap-2 font-display font-bold text-sm text-brand-primary hover:text-brand-cta transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            (630) 555-1234
+          </a>
+          <a href="contact.html" class="btn-cta !py-2.5 !px-5">Book Now</a>
+        </div>
+
+        <!-- Mobile burger -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-brand-high transition-colors" aria-label="Open menu" aria-expanded="false">
+          <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-brand-high pb-5">
+        <nav class="flex flex-col gap-1 pt-4" aria-label="Mobile navigation">
+          <a href="index.html" class="px-3 py-2.5 rounded-lg font-medium text-brand-primary bg-brand-low">Home</a>
+          <a href="services.html" class="px-3 py-2.5 rounded-lg font-medium text-brand-secondary hover:bg-brand-low transition-colors">Services</a>
+          <a href="contact.html" class="px-3 py-2.5 rounded-lg font-medium text-brand-secondary hover:bg-brand-low transition-colors">Contact</a>
+        </nav>
+        <div class="mt-4 flex flex-col gap-3 px-3">
+          <a href="tel:6305551234" class="font-bold text-brand-primary text-sm">(630) 555-1234</a>
+          <a href="contact.html" class="btn-cta w-full text-center">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="relative bg-navy overflow-hidden min-h-[92vh] flex items-center" aria-labelledby="hero-heading">
+      <!-- Background Image -->
+      <div class="absolute inset-0">
+        <img src="https://loremflickr.com/1600/900/plumbing,pipes,water" alt="" role="presentation" class="w-full h-full object-cover opacity-20">
+      </div>
+
+      <!-- Grid Lines (decorative) -->
+      <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-10 py-24 grid lg:grid-cols-2 gap-16 items-center w-full">
+        <!-- Left -->
+        <div>
+          <div class="inline-flex items-center gap-2 mb-7 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-pulse pulse shrink-0"></span>
+            <span class="text-sm font-semibold text-white/90">24/7 Emergency Response Available</span>
+          </div>
+
+          <h1 id="hero-heading" class="font-display text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight tracking-editorial mb-7">
+            Wheaton's Most<br>
+            <span class="text-brand-cta">Trusted</span> Plumbers<br>
+            Since 2011
+          </h1>
+
+          <p class="text-lg text-blue-100/80 leading-relaxed mb-10 max-w-lg">
+            Precision engineering for every home. From emergency fixes to complete repiping — we treat your infrastructure like a masterpiece.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="contact.html" class="btn-cta text-base !py-4 !px-8">
+              Schedule Service
+              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="services.html" class="btn-ghost text-base !py-4 !px-8">View Services</a>
+          </div>
+        </div>
+
+        <!-- Right: Stats card -->
+        <div class="hidden lg:flex flex-col gap-4">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-card">
+            <div class="grid grid-cols-2 gap-6 mb-6">
+              <div class="bg-white/10 rounded-2xl p-5">
+                <p class="font-display text-4xl font-black text-white tracking-editorial">15+</p>
+                <p class="text-sm text-blue-200 font-medium mt-1">Years Serving Wheaton</p>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-5">
+                <p class="font-display text-4xl font-black text-white tracking-editorial">3K+</p>
+                <p class="text-sm text-blue-200 font-medium mt-1">Projects Completed</p>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-5">
+                <p class="font-display text-4xl font-black text-brand-pulse tracking-editorial">99.8%</p>
+                <p class="text-sm text-blue-200 font-medium mt-1">First-Time Resolution</p>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-5">
+                <p class="font-display text-4xl font-black text-white tracking-editorial">4.9★</p>
+                <p class="text-sm text-blue-200 font-medium mt-1">Google Rating</p>
+              </div>
+            </div>
+            <a href="tel:6305551234" class="flex items-center justify-between p-4 rounded-2xl bg-brand-cta hover:bg-orange-600 transition-colors group">
+              <div>
+                <p class="text-xs font-bold text-white/70 uppercase tracking-widest">Call Us Directly</p>
+                <p class="font-display font-black text-white text-lg">(630) 555-1234</p>
+              </div>
+              <svg class="w-6 h-6 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES OVERVIEW ===== -->
+    <section class="section bg-brand-surface" aria-labelledby="services-heading">
+      <div class="max-w-7xl mx-auto px-5 lg:px-10">
+        <header class="max-w-2xl mb-14">
+          <p class="text-sm font-bold text-brand-cta uppercase tracking-widest mb-3">What We Do</p>
+          <h2 id="services-heading" class="font-display text-4xl md:text-5xl font-black text-brand-primary tracking-editorial">Service Disciplines</h2>
+        </header>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service Card -->
+          <article class="group bg-brand-lowest p-8 rounded-2xl shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand-low">
+            <div class="w-11 h-11 rounded-xl bg-brand-low flex items-center justify-center mb-6 group-hover:bg-brand-secondary2 transition-colors">
+              <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-brand-primary mb-3">Emergency Triage</h3>
+            <p class="text-brand-secondary leading-relaxed text-sm mb-5">24/7 rapid dispatch for burst pipes, major leaks, and critical system failures. A Master Plumber on site within 60 minutes.</p>
+            <a href="services.html" class="inline-flex items-center text-sm font-bold text-brand-cta hover:gap-3 gap-2 transition-all">
+              Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="group bg-brand-lowest p-8 rounded-2xl shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand-low">
+            <div class="w-11 h-11 rounded-xl bg-brand-low flex items-center justify-center mb-6 group-hover:bg-brand-secondary2 transition-colors">
+              <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-brand-primary mb-3">Full-Home Repiping</h3>
+            <p class="text-brand-secondary leading-relaxed text-sm mb-5">Comprehensive system overhauls using copper and PEX. We re-route, rebalance, and future-proof your home's water infrastructure.</p>
+            <a href="services.html" class="inline-flex items-center text-sm font-bold text-brand-cta hover:gap-3 gap-2 transition-all">
+              Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="group bg-brand-lowest p-8 rounded-2xl shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand-low">
+            <div class="w-11 h-11 rounded-xl bg-brand-low flex items-center justify-center mb-6 group-hover:bg-brand-secondary2 transition-colors">
+              <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-brand-primary mb-3">Water Heater Systems</h3>
+            <p class="text-brand-secondary leading-relaxed text-sm mb-5">Installation, replacement, and calibration. Traditional tank units and tankless on-demand systems, expertly sized for your household.</p>
+            <a href="services.html" class="inline-flex items-center text-sm font-bold text-brand-cta hover:gap-3 gap-2 transition-all">
+              Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="group bg-brand-lowest p-8 rounded-2xl shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand-low">
+            <div class="w-11 h-11 rounded-xl bg-brand-low flex items-center justify-center mb-6 group-hover:bg-brand-secondary2 transition-colors">
+              <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-brand-primary mb-3">Drain Cleaning</h3>
+            <p class="text-brand-secondary leading-relaxed text-sm mb-5">Hydro-jetting and camera-guided diagnostics to clear roots, grease, and scale blockages permanently — not just temporarily.</p>
+            <a href="services.html" class="inline-flex items-center text-sm font-bold text-brand-cta hover:gap-3 gap-2 transition-all">
+              Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="group bg-brand-lowest p-8 rounded-2xl shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand-low">
+            <div class="w-11 h-11 rounded-xl bg-brand-low flex items-center justify-center mb-6 group-hover:bg-brand-secondary2 transition-colors">
+              <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-brand-primary mb-3">Fixture Installation</h3>
+            <p class="text-brand-secondary leading-relaxed text-sm mb-5">Faucets, toilets, sinks, showers, and luxury fixtures. We source premium materials and install with white-glove care.</p>
+            <a href="services.html" class="inline-flex items-center text-sm font-bold text-brand-cta hover:gap-3 gap-2 transition-all">
+              Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- CTA card -->
+          <div class="bg-navy p-8 rounded-2xl flex flex-col justify-between gap-6">
+            <h3 class="font-display text-xl font-bold text-white">Don't see your issue?</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">We handle all aspects of residential plumbing. Reach out and describe your situation.</p>
+            <a href="contact.html" class="btn-cta !w-full !py-3.5">Contact an Engineer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PHOTO + TRUST ===== -->
+    <section class="section bg-brand-low" aria-labelledby="trust-heading">
+      <div class="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+        <!-- Photo -->
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-card">
+            <img src="https://loremflickr.com/800/600/plumbing,tools,technician" class="w-full h-full object-cover" alt="Apex plumber working on-site" loading="lazy">
+          </div>
+          <!-- Badge -->
+          <div class="absolute -bottom-5 -right-3 lg:-right-8 bg-brand-lowest p-5 rounded-2xl shadow-card flex items-center gap-4">
+            <div class="w-12 h-12 bg-brand-secondary2 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <p class="font-display font-black text-brand-primary text-2xl leading-none">A+</p>
+              <p class="text-xs text-brand-secondary font-medium mt-0.5">BBB Accredited</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Copy -->
+        <div>
+          <p class="text-sm font-bold text-brand-cta uppercase tracking-widest mb-4">Why Apex</p>
+          <h2 id="trust-heading" class="font-display text-4xl md:text-5xl font-black text-brand-primary tracking-editorial mb-6">Engineered Trust. <br>Every Visit.</h2>
+          <p class="text-brand-secondary leading-relaxed mb-8">We believe you shouldn't have to guess whether the job's done right. Every Apex service call includes a written technician report, transparent pricing before any work begins, and a satisfaction guarantee backed by 15 years of proven performance in Wheaton.</p>
+
+          <ul class="space-y-4 mb-10" role="list">
+            <li class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-secondary2 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-brand-secondary">Fully licensed & insured Master Plumbers only</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-secondary2 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-brand-secondary">Upfront pricing — no hidden charges, ever</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-secondary2 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-brand-secondary">Locally owned in Wheaton, IL since 2011</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-secondary2 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-brand-secondary">2-year workmanship warranty on all services</span>
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-cta">Request Free Assessment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section bg-brand-surface" aria-labelledby="testimonials-heading">
+      <div class="max-w-7xl mx-auto px-5 lg:px-10">
+        <header class="text-center max-w-xl mx-auto mb-14">
+          <p class="text-sm font-bold text-brand-cta uppercase tracking-widest mb-3">Testimonials</p>
+          <h2 id="testimonials-heading" class="font-display text-4xl font-black text-brand-primary tracking-editorial">What Wheaton Homeowners Say</h2>
+        </header>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <blockquote class="bg-brand-lowest p-8 rounded-2xl shadow-card border border-brand-low">
+            <div class="flex text-brand-cta mb-4" aria-label="5 stars">★★★★★</div>
+            <p class="text-brand-secondary text-sm leading-relaxed mb-6">"Apex came out at 11pm when our basement flooded from a burst pipe. Completely professional, repaired everything, and left the area cleaner than they found it. Cannot recommend enough."</p>
+            <footer class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-secondary2 flex items-center justify-center font-bold text-brand-primary text-sm">SG</div>
+              <div><p class="font-bold text-brand-primary text-sm">Sarah G.</p><p class="text-xs text-brand-secondary">Wheaton, IL</p></div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-brand-lowest p-8 rounded-2xl shadow-card border border-brand-low">
+            <div class="flex text-brand-cta mb-4" aria-label="5 stars">★★★★★</div>
+            <p class="text-brand-secondary text-sm leading-relaxed mb-6">"Had our entire home repiped. The Apex team was meticulous, gave us a clear timeline, and beat two other quotes. The water pressure is simply incredible now."</p>
+            <footer class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-secondary2 flex items-center justify-center font-bold text-brand-primary text-sm">MK</div>
+              <div><p class="font-bold text-brand-primary text-sm">Mike K.</p><p class="text-xs text-brand-secondary">Wheaton, IL</p></div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-brand-lowest p-8 rounded-2xl shadow-card border border-brand-low">
+            <div class="flex text-brand-cta mb-4" aria-label="5 stars">★★★★★</div>
+            <p class="text-brand-secondary text-sm leading-relaxed mb-6">"Installed a new tankless water heater for us. Explained everything clearly, finished on time, and cleaned up perfectly. Our go-to plumber from now on."</p>
+            <footer class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-secondary2 flex items-center justify-center font-bold text-brand-primary text-sm">JP</div>
+              <div><p class="font-bold text-brand-primary text-sm">Janet P.</p><p class="text-xs text-brand-secondary">Wheaton, IL</p></div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="relative bg-navy overflow-hidden py-20" aria-label="Call to action">
+      <div class="absolute inset-0 opacity-10">
+        <img src="https://loremflickr.com/1600/400/water,pipes" alt="" role="presentation" class="w-full h-full object-cover">
+      </div>
+      <div class="relative z-10 max-w-4xl mx-auto px-5 text-center">
+        <h2 class="font-display text-4xl md:text-5xl font-black text-white tracking-editorial mb-5">Ready to Start Your Project?</h2>
+        <p class="text-lg text-blue-100/80 mb-10 max-w-xl mx-auto">Contact an Apex engineer today. We'll diagnose the issue, provide transparent pricing, and get the job done right the first time.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="contact.html" class="btn-cta text-base !py-4 !px-10">Book a Service Call</a>
+          <a href="tel:6305551234" class="btn-ghost text-base !py-4 !px-10">
+            <svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            Call Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-brand-primary text-white/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 py-16">
+        <!-- Brand -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-5">
+            <svg class="w-7 h-7 text-brand-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            <span class="font-display text-xl font-extrabold text-white tracking-editorial">Apex<span class="text-brand-cta">.</span></span>
+          </a>
+          <p class="text-sm leading-relaxed mb-6">Precision plumbing engineering for Wheaton's most distinguished homes.</p>
+          <a href="tel:6305551234" class="text-white font-bold text-lg hover:text-brand-cta transition-colors">(630) 555-1234</a>
+        </div>
+
+        <!-- Nav -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-5">Navigation</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-5">Services</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="services.html" class="hover:text-white transition-colors">Emergency Triage</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Full-Home Repiping</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Water Heater Systems</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Drain Cleaning</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-5">Contact</h3>
+          <address class="not-italic space-y-3 text-sm">
+            <p>123 Industrial Pkwy<br>Wheaton, IL 60187</p>
+            <p><a href="tel:6305551234" class="hover:text-white transition-colors">(630) 555-1234</a></p>
+            <p><a href="mailto:info@apexplumbing.com" class="hover:text-white transition-colors">info@apexplumbing.com</a></p>
+          </address>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-white/40">&copy; <span id="yr"></span> Apex Plumbing & Drain. All rights reserved.</p>
+        <nav class="flex gap-5 text-xs" aria-label="Legal">
+          <a href="#" class="text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/40 hover:text-white/70 transition-colors">Terms of Service</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('shadow-md', window.scrollY > 10);
+    }, { passive: true });
+
+    // Mobile menu
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+    btn.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  </script>
+</body>
+</html>

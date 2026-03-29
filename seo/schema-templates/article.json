@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{article_title}}",
+  "description": "{{article_description}}",
+  "image": "{{article_image_url}}",
+  "url": "{{article_url}}",
+  "datePublished": "{{date_published}}",
+  "dateModified": "{{date_modified}}",
+  "author": {
+    "@type": "Person",
+    "name": "{{author_name}}",
+    "url": "{{author_page_url}}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{business_name}}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{business_logo_url}}"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{article_url}}"
+  }
+}

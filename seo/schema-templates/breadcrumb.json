@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{site_url}}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{parent_page_name}}",
+      "item": "{{parent_page_url}}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{current_page_name}}",
+      "item": "{{current_page_url}}"
+    }
+  ]
+}

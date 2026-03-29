@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Apex Plumbing & Drain</title>
+  <meta name="description" content="Contact Apex Plumbing in Wheaton, IL. Schedule a service call or request 24/7 emergency dispatch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Inter','sans-serif'], display:['Manrope','sans-serif'] },
+        colors: { brand: { primary:'#022448', secondary:'#516070', secondary2:'#d5e4f8', cta:'#ff8031', surface:'#f7f9fb', low:'#f2f4f6', lowest:'#ffffff', high:'#e6e8ea', highest:'#e0e3e5', outline:'#c4c6cf' } },
+        backgroundImage: { navy:'linear-gradient(135deg,#022448 0%,#1e3a5f 100%)' },
+        boxShadow: { card:'0 4px 32px -4px rgba(2,36,72,0.10)' },
+        letterSpacing: { editorial:'-0.025em' },
+      } }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(255,219,202,0.8); }
+      70%  { box-shadow: 0 0 0 12px rgba(255,219,202,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,219,202,0); }
+    }
+    .pulse { animation: pulse-ring 2s infinite; }
+    body { background:theme('colors.brand.surface'); color:theme('colors.brand.primary'); -webkit-font-smoothing:antialiased; }
+    .btn-cta { display:inline-flex; align-items:center; justify-content:center; padding:.875rem 2rem; background:theme('colors.brand.cta'); color:#fff; font-family:theme('fontFamily.display'); font-weight:700; font-size:.875rem; letter-spacing:.06em; text-transform:uppercase; border-radius:.375rem; box-shadow:inset 0 2px 4px rgba(255,255,255,0.25); transition:background .2s; }
+    .btn-cta:hover { background:#e06c20; }
+    .section { padding-top:6rem; padding-bottom:6rem; }
+    .nav-link { font-size:.9375rem; font-weight:500; color:theme('colors.brand.secondary'); transition:color .15s; }
+    .nav-link:hover,.nav-link.active { color:theme('colors.brand.primary'); }
+    .field { width:100%; padding:.75rem 1rem; background:theme('colors.brand.highest'); border:1px solid rgba(196,198,207,0.3); border-radius:.375rem; color:theme('colors.brand.primary'); font-size:.9375rem; transition:all .2s; }
+    .field:focus { outline:none; background:theme('colors.brand.lowest'); border-color:theme('colors.brand.primary'); box-shadow:0 0 0 2px rgba(2,36,72,0.12); }
+    .field::placeholder { color:theme('colors.brand.secondary'); opacity:.7; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <header id="navbar" class="sticky top-0 z-50 bg-brand-surface/90 backdrop-blur-xl transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+      <nav class="flex items-center justify-between h-20" aria-label="Main navigation">
+        <a href="index.html" class="flex items-center gap-2" aria-label="Apex Plumbing home">
+          <svg class="w-8 h-8 text-brand-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          <span class="font-display text-xl font-extrabold text-brand-primary tracking-editorial">Apex<span class="text-brand-cta">.</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center gap-5">
+          <a href="tel:6305551234" class="font-display font-bold text-sm text-brand-primary hover:text-brand-cta transition-colors">(630) 555-1234</a>
+          <a href="contact.html" class="btn-cta !py-2.5 !px-5">Book Now</a>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-brand-high transition-colors" aria-label="Open menu" aria-expanded="false">
+          <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </nav>
+      <div id="mobileMenu" class="hidden md:hidden border-t border-brand-high pb-5">
+        <nav class="flex flex-col gap-1 pt-4">
+          <a href="index.html" class="px-3 py-2.5 rounded-lg font-medium text-brand-secondary hover:bg-brand-low">Home</a>
+          <a href="services.html" class="px-3 py-2.5 rounded-lg font-medium text-brand-secondary hover:bg-brand-low">Services</a>
+          <a href="contact.html" class="px-3 py-2.5 rounded-lg font-medium text-brand-primary bg-brand-low">Contact</a>
+        </nav>
+        <div class="mt-4 px-3"><a href="contact.html" class="btn-cta w-full text-center">Book Now</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Page Hero -->
+    <section class="relative bg-navy py-20 overflow-hidden">
+      <div class="absolute inset-0 opacity-10"><img src="https://loremflickr.com/1600/400/plumbing,service" alt="" role="presentation" class="w-full h-full object-cover"></div>
+      <div class="relative z-10 max-w-4xl mx-auto px-5 lg:px-10">
+        <p class="text-sm font-bold text-brand-cta uppercase tracking-widest mb-4">Get in Touch</p>
+        <h1 class="font-display text-5xl md:text-6xl font-black text-white tracking-editorial mb-4">Contact Apex</h1>
+        <p class="text-xl text-blue-100/80 max-w-xl leading-relaxed">A real person picks up the phone. A licensed engineer reads every form submission.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section bg-brand-surface">
+      <div class="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-5 gap-14">
+
+        <!-- Left Info Panel -->
+        <aside class="lg:col-span-2 flex flex-col gap-8">
+          <!-- 24/7 Emergency -->
+          <div class="bg-navy rounded-2xl p-8 text-white">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-3 h-3 rounded-full bg-brand-cta pulse shrink-0"></span>
+              <span class="text-sm font-bold uppercase tracking-widest text-white/80">24/7 Emergency Line</span>
+            </div>
+            <a href="tel:6305551234" class="font-display text-3xl font-black text-white hover:text-brand-cta transition-colors block mb-2">(630) 555-1234</a>
+            <p class="text-sm text-blue-200">For burst pipes, major leaks, or sewer backups — call directly. Do not use the form for emergencies.</p>
+          </div>
+
+          <!-- Contact details -->
+          <div class="bg-brand-lowest rounded-2xl p-8 shadow-card space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-low rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-brand-primary mb-0.5">Office</p>
+                <address class="not-italic text-sm text-brand-secondary">123 Industrial Pkwy<br>Wheaton, IL 60187</address>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-low rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-brand-primary mb-0.5">Email</p>
+                <a href="mailto:info@apexplumbing.com" class="text-sm text-brand-secondary hover:text-brand-primary transition-colors">info@apexplumbing.com</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-low rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-brand-primary mb-0.5">Hours</p>
+                <p class="text-sm text-brand-secondary">Mon–Fri: 7am – 6pm<br>Sat: 8am – 4pm<br>24/7 Emergency Line always open</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Form -->
+        <div class="lg:col-span-3">
+          <div class="bg-brand-lowest rounded-2xl shadow-card p-8 lg:p-12">
+            <h2 class="font-display text-2xl font-black text-brand-primary tracking-editorial mb-2">Service Request Form</h2>
+            <p class="text-brand-secondary text-sm mb-8">Fields marked <span class="text-red-500">*</span> are required. We'll respond within 1 business hour.</p>
+
+            <!-- Success / Error messages -->
+            <div id="formSuccess" class="hidden mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl text-sm font-medium" role="alert">
+              ✅ Thank you! Your request has been submitted. An Apex engineer will contact you within 1 business hour.
+            </div>
+            <div id="formError" class="hidden mb-6 p-4 bg-red-50 border border-red-200 text-red-800 rounded-xl text-sm font-medium" role="alert"></div>
+
+            <form id="contactForm" novalidate class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="firstName" class="block text-sm font-semibold text-brand-primary mb-1.5">First Name <span class="text-red-500">*</span></label>
+                  <input type="text" id="firstName" name="firstName" class="field" placeholder="John" autocomplete="given-name">
+                </div>
+                <div>
+                  <label for="lastName" class="block text-sm font-semibold text-brand-primary mb-1.5">Last Name</label>
+                  <input type="text" id="lastName" name="lastName" class="field" placeholder="Doe" autocomplete="family-name">
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-brand-primary mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" id="email" name="email" class="field" placeholder="john@example.com" autocomplete="email">
+              </div>
+
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-brand-primary mb-1.5">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="field" placeholder="(630) 555-0000" autocomplete="tel">
+              </div>
+
+              <div>
+                <label for="serviceType" class="block text-sm font-semibold text-brand-primary mb-1.5">Service Type</label>
+                <select id="serviceType" name="serviceType" class="field">
+                  <option value="">Select a service…</option>
+                  <option value="emergency">Emergency Triage (24/7)</option>
+                  <option value="repiping">Full-Home Repiping</option>
+                  <option value="heater">Water Heater Installation</option>
+                  <option value="drain">Drain Cleaning</option>
+                  <option value="fixture">Fixture Installation</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-brand-primary mb-1.5">Project Details <span class="text-red-500">*</span></label>
+                <textarea id="message" name="message" rows="4" class="field resize-none" placeholder="Describe your issue or project. Approximate age of your home and current symptoms are helpful."></textarea>
+              </div>
+
+              <button type="submit" class="btn-cta w-full !py-4 text-base mt-2">
+                Submit Service Request
+                <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </button>
+
+              <p class="text-xs text-brand-secondary text-center">By submitting you agree to our <a href="#" class="underline hover:text-brand-primary">Privacy Policy</a>. We never share your information.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-brand-primary text-white/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 py-16">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-5"><svg class="w-7 h-7 text-brand-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg><span class="font-display text-xl font-extrabold text-white tracking-editorial">Apex<span class="text-brand-cta">.</span></span></a>
+          <a href="tel:6305551234" class="text-white font-bold text-lg hover:text-brand-cta transition-colors">(630) 555-1234</a>
+        </div>
+        <div><h3 class="text-xs font-bold uppercase tracking-widest text-white mb-5">Navigation</h3><ul class="space-y-3 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="services.html" class="hover:text-white">Services</a></li><li><a href="contact.html" class="hover:text-white">Contact</a></li></ul></div>
+        <div><h3 class="text-xs font-bold uppercase tracking-widest text-white mb-5">Services</h3><ul class="space-y-3 text-sm"><li><a href="services.html" class="hover:text-white">Emergency Triage</a></li><li><a href="services.html" class="hover:text-white">Repiping</a></li><li><a href="services.html" class="hover:text-white">Water Heaters</a></li><li><a href="services.html" class="hover:text-white">Drain Cleaning</a></li></ul></div>
+        <div><h3 class="text-xs font-bold uppercase tracking-widest text-white mb-5">Contact</h3><address class="not-italic space-y-3 text-sm"><p>123 Industrial Pkwy<br>Wheaton, IL 60187</p><p><a href="tel:6305551234" class="hover:text-white">(630) 555-1234</a></p></address></div>
+      </div>
+      <div class="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-white/40">&copy; <span id="yr"></span> Apex Plumbing & Drain. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('shadow-md', window.scrollY > 10); }, { passive: true });
+    const mBtn = document.getElementById('mobileMenuBtn');
+    const mMenu = document.getElementById('mobileMenu');
+    const iOpen = document.getElementById('iconOpen');
+    const iClose = document.getElementById('iconClose');
+    mBtn.addEventListener('click', () => {
+      const isOpen = !mMenu.classList.contains('hidden');
+      mMenu.classList.toggle('hidden'); iOpen.classList.toggle('hidden'); iClose.classList.toggle('hidden');
+      mBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Form validation
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const success = document.getElementById('formSuccess');
+      const error = document.getElementById('formError');
+      const firstName = document.getElementById('firstName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      success.classList.add('hidden');
+      error.classList.add('hidden');
+
+      if (!firstName || !email || !message) {
+        error.textContent = 'Please complete all required fields: First Name, Email, and Project Details.';
+        error.classList.remove('hidden');
+        error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        error.textContent = 'Please enter a valid email address.';
+        error.classList.remove('hidden');
+        return;
+      }
+      success.classList.remove('hidden');
+      this.reset();
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>

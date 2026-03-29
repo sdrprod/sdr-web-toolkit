@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Plumbing | Precision Engineering for Your Home</title>
+  
+  <!-- Font Imports: Manrope (Headlines) and Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            apex: {
+              primary: '#022448',
+              primaryContainer: '#1e3a5f',
+              onPrimaryContainer: '#8aa4cf',
+              secondary: '#516070',
+              secondaryContainer: '#d5e4f8',
+              tertiaryFixed: '#ffdbca',
+              cta: '#ff8031',
+              surface: '#f7f9fb',
+              surfaceBright: '#f7f9fb',
+              surfaceLow: '#f2f4f6',
+              surfaceLowest: '#ffffff',
+              surfaceHigh: '#e6e8ea',
+              surfaceHighest: '#e0e3e5',
+              outlineVariant: '#c4c6cf',
+            }
+          },
+          backgroundImage: {
+            'hero-gradient': 'linear-gradient(135deg, #022448 0%, #1e3a5f 100%)',
+          },
+          boxShadow: {
+            'ambient': '0 32px 48px -4px rgba(25, 28, 30, 0.06)',
+            'cta-glow': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.3)',
+          },
+          letterSpacing: {
+            tightest: '-0.02em',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    /* Pulse Animation */
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(255, 219, 202, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(255, 219, 202, 0);
+      }
+      100% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(255, 219, 202, 0);
+      }
+    }
+    .pulse-dot {
+      animation: pulse-ring 2s infinite;
+    }
+    
+    /* Global Styles */
+    body {
+      background-color: theme('colors.apex.surface');
+      color: theme('colors.gray.900');
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .button-primary {
+      background-color: theme('colors.apex.cta');
+      color: white;
+      border-radius: 0.375rem;
+      box-shadow: theme('boxShadow.cta-glow');
+      transition: all 0.2s ease-in-out;
+    }
+    .button-primary:hover {
+      background-color: #f07020;
+    }
+    
+    .button-secondary {
+      background-color: #d5e3ff;
+      color: #001c3b;
+      border-radius: 0.375rem;
+      transition: all 0.2s ease-in-out;
+    }
+    .button-secondary:hover {
+      background-color: #c0d3fc;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Glassmorphism Navigation -->
+  <header class="sticky top-0 z-50 bg-apex-surface/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <nav class="flex items-center justify-between h-20 md:h-24" aria-label="Main navigation">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 font-display text-2xl font-extrabold text-apex-primary tracking-tightest">
+          <svg class="w-8 h-8 text-apex-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <!-- Sleek Technical SVG -->
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+          </svg>
+          APEX<span class="text-apex-secondary font-medium">Plumbing</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-10">
+          <a href="index.html" class="text-base font-medium text-apex-primary transition-colors">Home</a>
+          <a href="services.html" class="text-base font-medium text-apex-secondary hover:text-apex-primary transition-colors">Services</a>
+          <a href="contact.html" class="text-base font-medium text-apex-secondary hover:text-apex-primary transition-colors">Contact</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-apex-tertiaryFixed pulse-dot"></div>
+            <span class="text-sm font-semibold text-apex-secondary">24/7 Emergency</span>
+          </div>
+          <a href="contact.html" class="flex items-center px-6 py-3 button-primary font-display font-bold text-sm uppercase tracking-wider">
+            Book Now
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-hero-gradient pt-16 pb-24 lg:pt-28 lg:pb-36 overflow-hidden rounded-bl-[4rem]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Text -->
+      <div class="lg:pr-12 text-center lg:text-left z-10 relative">
+        <p class="font-display font-bold text-apex-onPrimaryContainer uppercase tracking-widest text-sm mb-6">The Precision Architect</p>
+        <h1 class="font-display text-5xl lg:text-7xl font-extrabold text-white leading-tight tracking-tightest mb-8">
+          Surgical <span class="text-apex-cta">Precision.</span><br>Fluid Dynamics.
+        </h1>
+        <p class="text-lg text-apex-secondaryContainer leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
+          Wheaton’s premier plumbing engineers. We treat your home’s infrastructure like a high-end architectural portfolio. No guesswork, just masterful execution.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+          <a href="contact.html" class="px-8 py-4 button-primary font-display font-bold text-base uppercase tracking-wider">
+            Schedule Assessment
+          </a>
+          <a href="services.html" class="px-8 py-4 button-secondary font-display font-bold text-base uppercase tracking-wider">
+            View Expertise
+          </a>
+        </div>
+      </div>
+      <!-- Image Array / Asymmetrical -->
+      <div class="relative z-10 hidden lg:block">
+        <img src="https://loremflickr.com/800/1000/plumbing,pipes" alt="Engineered pipe system" class="w-full h-auto rounded-3xl object-cover shadow-ambient lg:translate-x-12 filter brightness-90 sepia-0 hue-rotate-15">
+        <!-- Floating overlay card -->
+        <div class="absolute -bottom-10 -left-16 bg-apex-surfaceLowest p-8 rounded-2xl shadow-ambient w-80">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-display font-extrabold text-4xl text-apex-primary tracking-tightest">99.8%</span>
+            <svg class="w-8 h-8 text-apex-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <p class="text-sm text-apex-secondary font-medium uppercase tracking-wider">First-Time Resolution</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature / Services Preview Section (6rem gap) -->
+  <section class="py-24 bg-apex-surface">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-display text-4xl font-extrabold text-apex-primary tracking-tightest mb-4">Engineered Solutions</h2>
+        <p class="text-apex-secondary">Meticulous attention to detail across every tier of service. We build systems that last.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-apex-surfaceLowest p-10 rounded-3xl shadow-ambient hover:-translate-y-2 transition-transform duration-300">
+          <div class="w-12 h-12 bg-apex-surfaceLow rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-apex-primary mb-3">Residential Architecture</h3>
+          <p class="text-apex-secondary mb-6 leading-relaxed">Complete home repiping and structural water flow optimization.</p>
+          <a href="services.html" class="inline-flex items-center font-bold text-sm text-apex-cta uppercase tracking-wider hover:text-apex-primary transition-colors">Learn More <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-apex-surfaceLowest p-10 rounded-3xl shadow-ambient hover:-translate-y-2 transition-transform duration-300">
+          <div class="w-12 h-12 bg-apex-surfaceLow rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-apex-primary mb-3">Emergency Triage</h3>
+          <p class="text-apex-secondary mb-6 leading-relaxed">24/7 rapid response for critical failures and structural integrity.</p>
+          <a href="contact.html" class="inline-flex items-center font-bold text-sm text-apex-cta uppercase tracking-wider hover:text-apex-primary transition-colors">Learn More <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-apex-surfaceLowest p-10 rounded-3xl shadow-ambient hover:-translate-y-2 transition-transform duration-300">
+          <div class="w-12 h-12 bg-apex-surfaceLow rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.828 10.172a4 4 0 00-.586 5.656l5 5a4 4 0 005.656 0l5-5a4 4 0 00-5.656-5.656m-9.9 9.9l-3.535-3.536m15.556-4.95l3.535 3.536M7.071 7.071l-.707-.707m11.314 0l.707-.707M12 4v1m0 14v1m0-12a4 4 0 100 8 4 4 0 000-8z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-apex-primary mb-3">Thermodynamics</h3>
+          <p class="text-apex-secondary mb-6 leading-relaxed">Water heater installation, calibration, and temperature control.</p>
+          <a href="services.html" class="inline-flex items-center font-bold text-sm text-apex-cta uppercase tracking-wider hover:text-apex-primary transition-colors">Learn More <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="py-24 bg-apex-surfaceLow">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Floating Elements Assembly -->
+        <div class="relative min-h-[400px]">
+          <div class="absolute inset-0 bg-apex-surfaceHigh rounded-[3rem] transform -rotate-3"></div>
+          <div class="absolute inset-0 rounded-[3rem] transform rotate-2 overflow-hidden flex items-center justify-center shadow-ambient bg-cover bg-center" style="background-image: url('https://loremflickr.com/800/600/plumbing,tools');">
+             <!-- Dark Overlay for readability -->
+             <div class="absolute inset-0 bg-apex-primary/80"></div>
+             
+             <div class="text-center p-12 relative z-10">
+               <h3 class="font-display text-4xl font-extrabold text-white tracking-tight mb-2">Since 2011</h3>
+               <p class="text-apex-secondaryContainer font-medium uppercase tracking-widest">Wheaton's Standard</p>
+             </div>
+          </div>
+        </div>
+        
+        <!-- Trust Copy -->
+        <div class="lg:pl-8">
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-apex-primary tracking-tightest mb-6">Built on Integrity.</h2>
+          <p class="text-lg text-apex-secondary mb-8 leading-relaxed">We don't use aggressive sales tactics. We provide thorough diagnostics, transparent blueprints, and flawless execution. When we secure a system, it stays secure.</p>
+          
+          <ul class="space-y-4 mb-10">
+            <li class="flex items-center gap-4">
+              <div class="w-8 h-8 rounded-full bg-apex-secondaryContainer flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium text-apex-primary">Fully Licensed & Insured Master Plumbers</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <div class="w-8 h-8 rounded-full bg-apex-secondaryContainer flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium text-apex-primary">Locally Owned & Operated in Wheaton, IL</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <div class="w-8 h-8 rounded-full bg-apex-secondaryContainer flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-apex-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium text-apex-primary">Upfront Architectural Pricing</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-apex-surfaceHighest mt-auto py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 font-display text-xl font-extrabold text-apex-primary tracking-tightest mb-4">
+            <svg class="w-6 h-6 text-apex-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            APEX
+          </a>
+          <p class="text-sm text-apex-secondary mb-6">Precision engineered plumbing solutions for Wheaton's most distinguished homes.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-apex-primary mb-4 uppercase tracking-wider text-sm">Navigation</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-sm text-apex-secondary hover:text-apex-primary">Home</a></li>
+            <li><a href="services.html" class="text-sm text-apex-secondary hover:text-apex-primary">Services</a></li>
+            <li><a href="contact.html" class="text-sm text-apex-secondary hover:text-apex-primary">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-apex-primary mb-4 uppercase tracking-wider text-sm">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="services.html" class="text-sm text-apex-secondary hover:text-apex-primary">Diagnostic Triage</a></li>
+            <li><a href="services.html" class="text-sm text-apex-secondary hover:text-apex-primary">Water Flow Optimization</a></li>
+            <li><a href="services.html" class="text-sm text-apex-secondary hover:text-apex-primary">Structural Repiping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-apex-primary mb-4 uppercase tracking-wider text-sm">Contact</h4>
+          <ul class="space-y-3">
+            <li class="text-sm text-apex-secondary">123 Industrial Pkwy<br>Wheaton, IL 60187</li>
+            <li class="pt-2"><a href="tel:6305551234" class="text-sm font-bold text-apex-primary hover:text-apex-cta">(630) 555-1234</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-16 pt-8 border-t border-apex-outlineVariant/30 flex justify-between items-center">
+        <p class="text-sm text-apex-secondary">&copy; 2026 Apex Plumbing. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

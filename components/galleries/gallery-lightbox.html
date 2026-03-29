@@ -1,0 +1,133 @@
+<!--
+  Component: gallery-lightbox
+  Description: Responsive image gallery grid with click-to-expand lightbox overlay.
+  Responsive: Yes (2 columns mobile, 3 tablet, 4 desktop)
+  JavaScript: Yes (lightbox open/close, keyboard navigation)
+  Usage: Replace image sources and alts. Add/remove grid items as needed.
+-->
+
+<section class="sdr-section bg-white">
+  <div class="sdr-container">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+        {{gallery_heading}}
+      </h2>
+      <p class="text-lg text-secondary-600">
+        {{gallery_description}}
+      </p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" data-gallery>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="0">
+        <img src="{{image_1_thumb}}" alt="{{image_1_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="1">
+        <img src="{{image_2_thumb}}" alt="{{image_2_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="2">
+        <img src="{{image_3_thumb}}" alt="{{image_3_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="3">
+        <img src="{{image_4_thumb}}" alt="{{image_4_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="4">
+        <img src="{{image_5_thumb}}" alt="{{image_5_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="5">
+        <img src="{{image_6_thumb}}" alt="{{image_6_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="6">
+        <img src="{{image_7_thumb}}" alt="{{image_7_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+      <button class="overflow-hidden rounded-lg cursor-pointer group" data-gallery-item="7">
+        <img src="{{image_8_thumb}}" alt="{{image_8_alt}}" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Overlay -->
+<div class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center" data-lightbox aria-modal="true" role="dialog">
+  <button class="absolute top-6 right-6 text-white/80 hover:text-white z-10" data-lightbox-close aria-label="Close lightbox">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <button class="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white z-10 p-2" data-lightbox-prev aria-label="Previous image">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <button class="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white z-10 p-2" data-lightbox-next aria-label="Next image">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <img src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain" data-lightbox-img />
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const gallery = document.querySelector('[data-gallery]');
+    const lightbox = document.querySelector('[data-lightbox]');
+    if (!gallery || !lightbox) return;
+
+    const items = gallery.querySelectorAll('[data-gallery-item]');
+    const lightboxImg = lightbox.querySelector('[data-lightbox-img]');
+    const closeBtn = lightbox.querySelector('[data-lightbox-close]');
+    const prevBtn = lightbox.querySelector('[data-lightbox-prev]');
+    const nextBtn = lightbox.querySelector('[data-lightbox-next]');
+    let currentIndex = 0;
+
+    function getFullSrc(thumb) {
+      // Convention: replace _thumb or -thumb with _full or -full, or just use the same src
+      return thumb.src;
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const img = items[index].querySelector('img');
+      lightboxImg.src = getFullSrc(img);
+      lightboxImg.alt = img.alt;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + items.length) % items.length;
+      const img = items[currentIndex].querySelector('img');
+      lightboxImg.src = getFullSrc(img);
+      lightboxImg.alt = img.alt;
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % items.length;
+      const img = items[currentIndex].querySelector('img');
+      lightboxImg.src = getFullSrc(img);
+      lightboxImg.alt = img.alt;
+    }
+
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(i));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', showPrev);
+    nextBtn.addEventListener('click', showNext);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    });
+  });
+</script>

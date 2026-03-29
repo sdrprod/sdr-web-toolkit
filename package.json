@@ -1,0 +1,24 @@
+{
+  "name": "sdr-web-toolkit",
+  "version": "1.0.0",
+  "description": "Platform-portable component library and build system by SDR Productions LLC",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
+    "preview": "npx live-server --port=3000 --open=./preview/"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "keywords": [
+    "tailwindcss",
+    "components",
+    "web-toolkit",
+    "wordpress",
+    "seo",
+    "local-seo"
+  ],
+  "author": "SDR Productions LLC",
+  "license": "MIT"
+}

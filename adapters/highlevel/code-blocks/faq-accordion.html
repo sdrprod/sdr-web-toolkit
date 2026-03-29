@@ -1,0 +1,143 @@
+<!--
+  Component: faq-accordion
+  Description: Expandable FAQ accordion. Click question to reveal answer. Only one open at a time.
+  Responsive: Yes
+  JavaScript: Yes (toggle logic)
+  Usage: Add/remove FAQ items. Also saved as HL code block in adapters/highlevel/code-blocks/
+  Notes: This component is self-contained and can be pasted into a HighLevel Custom Code block.
+-->
+
+<section class="sdr-section bg-white">
+  <div class="sdr-container">
+    <div class="max-w-3xl mx-auto">
+
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+          {{faq_heading}}
+        </h2>
+        <p class="text-lg text-secondary-600">
+          {{faq_description}}
+        </p>
+      </div>
+
+      <div class="space-y-4" data-faq-accordion>
+
+        <!-- FAQ Item 1 -->
+        <div class="border border-secondary-200 rounded-xl overflow-hidden" data-faq-item>
+          <button
+            class="w-full flex items-center justify-between p-6 text-left hover:bg-secondary-50 transition-colors"
+            data-faq-trigger
+            aria-expanded="false"
+          >
+            <span class="text-lg font-semibold text-secondary-900 pr-4">{{question_1}}</span>
+            <svg class="w-5 h-5 text-secondary-400 shrink-0 transition-transform duration-200" data-faq-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="hidden px-6 pb-6" data-faq-content>
+            <p class="text-secondary-600 leading-relaxed">{{answer_1}}</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="border border-secondary-200 rounded-xl overflow-hidden" data-faq-item>
+          <button
+            class="w-full flex items-center justify-between p-6 text-left hover:bg-secondary-50 transition-colors"
+            data-faq-trigger
+            aria-expanded="false"
+          >
+            <span class="text-lg font-semibold text-secondary-900 pr-4">{{question_2}}</span>
+            <svg class="w-5 h-5 text-secondary-400 shrink-0 transition-transform duration-200" data-faq-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="hidden px-6 pb-6" data-faq-content>
+            <p class="text-secondary-600 leading-relaxed">{{answer_2}}</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="border border-secondary-200 rounded-xl overflow-hidden" data-faq-item>
+          <button
+            class="w-full flex items-center justify-between p-6 text-left hover:bg-secondary-50 transition-colors"
+            data-faq-trigger
+            aria-expanded="false"
+          >
+            <span class="text-lg font-semibold text-secondary-900 pr-4">{{question_3}}</span>
+            <svg class="w-5 h-5 text-secondary-400 shrink-0 transition-transform duration-200" data-faq-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="hidden px-6 pb-6" data-faq-content>
+            <p class="text-secondary-600 leading-relaxed">{{answer_3}}</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="border border-secondary-200 rounded-xl overflow-hidden" data-faq-item>
+          <button
+            class="w-full flex items-center justify-between p-6 text-left hover:bg-secondary-50 transition-colors"
+            data-faq-trigger
+            aria-expanded="false"
+          >
+            <span class="text-lg font-semibold text-secondary-900 pr-4">{{question_4}}</span>
+            <svg class="w-5 h-5 text-secondary-400 shrink-0 transition-transform duration-200" data-faq-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="hidden px-6 pb-6" data-faq-content>
+            <p class="text-secondary-600 leading-relaxed">{{answer_4}}</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="border border-secondary-200 rounded-xl overflow-hidden" data-faq-item>
+          <button
+            class="w-full flex items-center justify-between p-6 text-left hover:bg-secondary-50 transition-colors"
+            data-faq-trigger
+            aria-expanded="false"
+          >
+            <span class="text-lg font-semibold text-secondary-900 pr-4">{{question_5}}</span>
+            <svg class="w-5 h-5 text-secondary-400 shrink-0 transition-transform duration-200" data-faq-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="hidden px-6 pb-6" data-faq-content>
+            <p class="text-secondary-600 leading-relaxed">{{answer_5}}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const accordion = document.querySelector('[data-faq-accordion]');
+    if (!accordion) return;
+
+    const triggers = accordion.querySelectorAll('[data-faq-trigger]');
+
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('[data-faq-item]');
+        const content = item.querySelector('[data-faq-content]');
+        const icon = item.querySelector('[data-faq-icon]');
+        const isOpen = !content.classList.contains('hidden');
+
+        // Close all items
+        accordion.querySelectorAll('[data-faq-content]').forEach(c => c.classList.add('hidden'));
+        accordion.querySelectorAll('[data-faq-icon]').forEach(i => i.style.transform = '');
+        accordion.querySelectorAll('[data-faq-trigger]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+
+        // Open clicked item (if it was closed)
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

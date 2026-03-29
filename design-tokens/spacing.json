@@ -1,0 +1,32 @@
+{
+  "_comment": "SDR Web Toolkit — Spacing Tokens. Consistent spacing scale used across all components.",
+  "section": {
+    "default": "5rem",
+    "small": "3rem",
+    "large": "8rem"
+  },
+  "component": {
+    "default": "2rem",
+    "small": "1rem",
+    "large": "3rem"
+  },
+  "element": {
+    "default": "1rem",
+    "small": "0.5rem",
+    "large": "1.5rem"
+  },
+  "layout": {
+    "containerMax": "80rem",
+    "contentMax": "65ch",
+    "narrowMax": "48rem",
+    "gutterMobile": "1.5rem",
+    "gutterDesktop": "2rem"
+  },
+  "borders": {
+    "radiusSm": "0.25rem",
+    "radiusMd": "0.5rem",
+    "radiusLg": "0.75rem",
+    "radiusXl": "1rem",
+    "radiusFull": "9999px"
+  }
+}

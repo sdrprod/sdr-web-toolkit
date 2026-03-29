@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "{{site_url}}/#business",
+  "name": "{{business_name}}",
+  "description": "{{business_description}}",
+  "url": "{{site_url}}",
+  "telephone": "{{business_phone}}",
+  "email": "{{business_email}}",
+  "image": "{{business_image_url}}",
+  "logo": "{{business_logo_url}}",
+  "priceRange": "{{price_range}}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{street_address}}",
+    "addressLocality": "{{city}}",
+    "addressRegion": "{{state}}",
+    "postalCode": "{{zip}}",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "{{latitude}}",
+    "longitude": "{{longitude}}"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "{{weekday_open}}",
+      "closes": "{{weekday_close}}"
+    }
+  ],
+  "sameAs": [
+    "{{social_facebook}}",
+    "{{social_instagram}}",
+    "{{social_linkedin}}",
+    "{{social_google_business}}"
+  ],
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{latitude}}",
+      "longitude": "{{longitude}}"
+    },
+    "geoRadius": "{{service_radius_miles}} mi"
+  }
+}

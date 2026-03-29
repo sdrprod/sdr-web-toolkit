@@ -1,0 +1,74 @@
+<!--
+  Component: hero-split-01
+  Description: Split hero section with text content on left, image on right.
+  Responsive: Yes (stacks vertically on mobile, side-by-side on desktop)
+  JavaScript: No
+  Variants: Default (light background). Add dark:bg-secondary-900 for dark variant.
+  Usage: Place directly below the navbar. Update heading, description, CTAs, and image.
+-->
+
+<section class="sdr-section bg-white">
+  <div class="sdr-container">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Text Content -->
+      <div class="order-2 lg:order-1">
+        <!-- Optional eyebrow/tag -->
+        <p class="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-4">
+          {{eyebrow_text}}
+        </p>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-secondary-900 leading-tight mb-6">
+          {{headline}}
+        </h1>
+
+        <p class="text-lg text-secondary-600 leading-relaxed mb-8 max-w-xl">
+          {{description}}
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="{{primary_cta_url}}" class="sdr-btn sdr-btn-primary sdr-btn-lg">
+            {{primary_cta_text}}
+          </a>
+          <a href="{{secondary_cta_url}}" class="sdr-btn sdr-btn-secondary sdr-btn-lg">
+            {{secondary_cta_text}}
+          </a>
+        </div>
+
+        <!-- Optional trust signals below CTAs -->
+        <div class="flex items-center gap-6 mt-8 pt-8 border-t border-secondary-200">
+          <div class="text-center">
+            <p class="text-2xl font-bold text-secondary-900">{{stat_1_number}}</p>
+            <p class="text-sm text-secondary-500">{{stat_1_label}}</p>
+          </div>
+          <div class="w-px h-10 bg-secondary-200"></div>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-secondary-900">{{stat_2_number}}</p>
+            <p class="text-sm text-secondary-500">{{stat_2_label}}</p>
+          </div>
+          <div class="w-px h-10 bg-secondary-200"></div>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-secondary-900">{{stat_3_number}}</p>
+            <p class="text-sm text-secondary-500">{{stat_3_label}}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="order-1 lg:order-2">
+        <div class="relative">
+          <img
+            src="{{hero_image_url}}"
+            alt="{{hero_image_alt}}"
+            class="w-full h-auto rounded-2xl shadow-xl object-cover aspect-[4/3]"
+            loading="eager"
+          />
+          <!-- Optional decorative element -->
+          <div class="absolute -z-10 -bottom-4 -right-4 w-full h-full rounded-2xl bg-primary-100"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

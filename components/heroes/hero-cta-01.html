@@ -1,0 +1,46 @@
+<!--
+  Component: hero-cta-01
+  Description: Full-width hero with background image overlay, centered text, and CTA.
+  Responsive: Yes (text sizes and spacing adjust for mobile)
+  JavaScript: No
+  Variants: Default (dark overlay on image). Adjust overlay opacity as needed.
+  Usage: Place directly below the navbar. Update background image, heading, and CTA.
+-->
+
+<section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+  <!-- Background Image -->
+  <img
+    src="{{hero_bg_image_url}}"
+    alt=""
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+    aria-hidden="true"
+  />
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-secondary-900/70"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 sdr-container text-center py-20">
+    <p class="text-sm font-semibold text-primary-300 uppercase tracking-widest mb-4">
+      {{eyebrow_text}}
+    </p>
+
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6 max-w-4xl mx-auto">
+      {{headline}}
+    </h1>
+
+    <p class="text-lg md:text-xl text-secondary-300 leading-relaxed mb-10 max-w-2xl mx-auto">
+      {{description}}
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="{{primary_cta_url}}" class="sdr-btn sdr-btn-primary sdr-btn-lg">
+        {{primary_cta_text}}
+      </a>
+      <a href="{{secondary_cta_url}}" class="sdr-btn sdr-btn-secondary sdr-btn-lg border-white text-white hover:bg-white hover:text-secondary-900">
+        {{secondary_cta_text}}
+      </a>
+    </div>
+  </div>
+</section>

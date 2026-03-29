@@ -1,0 +1,22 @@
+<!--
+  Component: logo-bar
+  Description: Horizontal row of client/partner logos with optional heading. Grayscale with color on hover.
+  Responsive: Yes (wraps on mobile, scrolls or grid on larger screens)
+  JavaScript: No
+  Usage: Place below hero or above footer. Replace logos with client/partner images.
+-->
+
+<section class="sdr-section-sm bg-white border-y border-secondary-100">
+  <div class="sdr-container">
+    <p class="text-center text-sm font-medium text-secondary-400 uppercase tracking-wider mb-8">
+      {{logo_bar_heading}}
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+      <img src="{{logo_1_url}}" alt="{{logo_1_alt}}" class="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300" loading="lazy" />
+      <img src="{{logo_2_url}}" alt="{{logo_2_alt}}" class="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300" loading="lazy" />
+      <img src="{{logo_3_url}}" alt="{{logo_3_alt}}" class="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300" loading="lazy" />
+      <img src="{{logo_4_url}}" alt="{{logo_4_alt}}" class="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300" loading="lazy" />
+      <img src="{{logo_5_url}}" alt="{{logo_5_alt}}" class="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300" loading="lazy" />
+    </div>
+  </div>
+</section>
